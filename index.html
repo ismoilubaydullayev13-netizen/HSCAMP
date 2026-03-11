@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Summer — Детский лагерь</title>
+<link rel="stylesheet" href="style.css">
+<!-- PWA -->
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#7ac000">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Happy Summer">
+<link rel="apple-touch-icon" href="logo.png">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+
+</head>
+<body>
+
+<!-- ═══ HEADER ═══ -->
+<header class="header">
+  <div class="header-left">
+    <div class="header-logo">
+      <img src="logo.png" alt="Happy Summer" class="header-logo-img">
+    </div>
+    <div class="header-brand">
+      <div class="header-title">Happy Summer</div>
+      <div class="header-sub">Детский лагерь · Система регистрации</div>
+    </div>
+  </div>
+  <div class="header-right">
+    <button class="hbtn hbtn-outline" id="btn-scan-qr">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3M17 20h3M20 17v3"/></svg>
+      Сканировать QR
+    </button>
+    <button class="hbtn hbtn-solid" id="btn-export-excel">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+      Скачать в Excel
+    </button>
+  </div>
+</header>
+
+<!-- ═══ SHIFT TABS ═══ -->
+<div class="shift-tabs-bar">
+  <div class="shift-tabs" id="shift-tabs">
+    <button class="shift-tab active" data-shift="1">Смена 1</button>
+    <button class="shift-tab" data-shift="2">Смена 2</button>
+    <button class="shift-tab" data-shift="3">Смена 3</button>
+    <button class="shift-tab" data-shift="4">Смена 4</button>
+    <button class="shift-tab" data-shift="5">Смена 5</button>
+    <button class="shift-tab" data-shift="6">Смена 6</button>
+    <button class="shift-tab" data-shift="7">Смена 7</button>
+    <button class="shift-tab" data-shift="8">Смена 8</button>
+  </div>
+</div>
+
+<!-- ═══ BODY ═══ -->
+<div class="app-body">
+
+  <!-- LEFT PANEL -->
+  <aside class="left-panel">
+
+    <!-- REGISTRATION FORM -->
+    <div class="card form-card">
+      <div class="card-title">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        Регистрация ребёнка
+      </div>
+
+      <div class="form-row-2">
+        <div class="fgroup">
+          <label>Смена</label>
+          <select id="f-shift">
+            <option value="1">Смена 1</option><option value="2">Смена 2</option>
+            <option value="3">Смена 3</option><option value="4">Смена 4</option>
+            <option value="5">Смена 5</option><option value="6">Смена 6</option>
+            <option value="7">Смена 7</option><option value="8">Смена 8</option>
+          </select>
+        </div>
+        <div class="fgroup">
+          <label>Отряд</label>
+          <select id="f-squad"></select>
+        </div>
+      </div>
+
+      <div class="fgroup-label">Ф.И.О Ребёнка</div>
+      <div class="fgroup"><input type="text" id="f-last" placeholder="Фамилия"></div>
+      <div class="fgroup"><input type="text" id="f-first" placeholder="Имя"></div>
+      <div class="fgroup"><input type="text" id="f-middle" placeholder="Отчество"></div>
+
+      <div class="form-row-2">
+        <div class="fgroup">
+          <label>Возраст</label>
+          <select id="f-age-group">
+            <option>6-7 лет</option><option>7-8 лет</option><option>8-9 лет</option>
+            <option>9-10 лет</option><option>10-11 лет</option><option>11-12 лет</option>
+            <option>12-13 лет</option><option>13-14 лет</option><option>14-15 лет</option>
+            <option>15-16 лет</option><option>16-17 лет</option>
+          </select>
+        </div>
+        <div class="fgroup">
+          <label>Дата рождения</label>
+          <input type="date" id="f-birthdate">
+        </div>
+      </div>
+
+      <div class="form-row-2">
+        <div class="fgroup">
+          <label>Договор №</label>
+          <input type="text" id="f-contract" placeholder="12345/24">
+        </div>
+        <div class="fgroup">
+          <label>Тип клиента</label>
+          <select id="f-client-type">
+            <option>Физическое</option>
+            <option>Юридическое</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="fgroup">
+        <label>Контактное лицо (Родитель)</label>
+        <input type="text" id="f-guardian" placeholder="Ф.И.О">
+      </div>
+      <div class="fgroup">
+        <label>Контактный номер</label>
+        <input type="tel" id="f-phone" placeholder="+7 (999) 000-00-00">
+      </div>
+
+      <button class="btn-add" id="btn-add-child">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+        Добавить ребёнка
+      </button>
+    </div>
+
+    <!-- SQUAD CAPACITY -->
+    <div class="card squads-card">
+      <div class="card-title">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        Места в отрядах
+      </div>
+      <div class="squads-mini-grid" id="squads-mini-grid"></div>
+      <button class="show-all-btn" id="btn-show-all-squads">
+        Показать все отряды <span id="show-all-arrow">↓</span>
+      </button>
+    </div>
+
+  </aside>
+
+  <!-- RIGHT PANEL -->
+  <main class="right-panel">
+
+    <!-- TABLE HEADER -->
+    <div class="table-topbar">
+      <div class="table-title" id="table-title">Текущие записи · Смена 1</div>
+      <div class="table-actions">
+        <div class="search-box">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="text" id="search-input" placeholder="Поиск по ФИО...">
+        </div>
+        <select id="filter-squad-right" class="filter-select-sm">
+          <option value="">Все отряды</option>
+        </select>
+        <select id="filter-status-right" class="filter-select-sm">
+          <option value="">Все статусы</option>
+          <option value="Отправлен">Отправлен</option>
+          <option value="Не отправлен">Не отправлен</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- TABLE -->
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th class="th-num">#</th>
+            <th>Отряд</th>
+            <th>Ребёнок (Ф.И.О)</th>
+            <th>Возраст</th>
+            <th>Дата рожд.</th>
+            <th>Договор</th>
+            <th>Тип</th>
+            <th>Контакты</th>
+            <th>Статус</th>
+            <th>QR</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="children-tbody"></tbody>
+      </table>
+    </div>
+
+    <!-- TABLE EMPTY -->
+    <div class="table-empty" id="table-empty">
+      <div class="empty-icon">🌞</div>
+      <p>Нет записей для этой смены</p>
+      <span>Добавьте первого участника через форму слева</span>
+    </div>
+
+    <!-- TABLE FOOTER -->
+    <div class="table-footer">
+      <span id="table-count-label">Показано 0 записей</span>
+      <div class="pagination">
+        <button class="page-btn" id="btn-prev-page" disabled>Назад</button>
+        <button class="page-btn page-btn-active" id="btn-next-page">Далее</button>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<!-- ═══ QR MODAL ═══ -->
+<div class="modal-overlay" id="modal-qr">
+  <div class="modal modal-qr-inner">
+    <div class="modal-header">
+      <h3>QR-код</h3>
+      <button class="modal-close" id="qr-modal-close">✕</button>
+    </div>
+    <div class="modal-body" style="text-align:center;padding:24px">
+      <div id="qr-display" style="display:inline-block;padding:16px;background:#fff;border-radius:12px;margin-bottom:16px"></div>
+      <div id="qr-child-name" style="font-weight:700;font-size:16px;margin-bottom:4px"></div>
+      <div id="qr-child-meta" style="color:#888;font-size:13px;margin-bottom:20px"></div>
+      <button class="btn-add" id="btn-download-qr" style="width:auto;padding:10px 28px">⬇️ Скачать PNG</button>
+    </div>
+  </div>
+</div>
+
+<!-- EDIT MODAL -->
+<div class="modal-overlay" id="modal-edit">
+  <div class="modal">
+    <div class="modal-header">
+      <h3>Редактировать запись</h3>
+      <button class="modal-close" id="edit-modal-close">✕</button>
+    </div>
+    <div class="modal-body" style="padding:24px">
+      <div class="form-row-2">
+        <div class="fgroup"><label>Смена</label>
+          <select id="ef-shift">
+            <option>1</option><option>2</option><option>3</option><option>4</option>
+            <option>5</option><option>6</option><option>7</option><option>8</option>
+          </select>
+        </div>
+        <div class="fgroup"><label>Отряд</label><select id="ef-squad"></select></div>
+      </div>
+      <div class="form-row-2">
+        <div class="fgroup"><label>Фамилия</label><input type="text" id="ef-last"></div>
+        <div class="fgroup"><label>Имя</label><input type="text" id="ef-first"></div>
+      </div>
+      <div class="fgroup"><label>Отчество</label><input type="text" id="ef-middle"></div>
+      <div class="form-row-2">
+        <div class="fgroup"><label>Дата рождения</label><input type="date" id="ef-birthdate"></div>
+        <div class="fgroup"><label>Договор №</label><input type="text" id="ef-contract"></div>
+      </div>
+      <div class="form-row-2">
+        <div class="fgroup"><label>Тип клиента</label>
+          <select id="ef-client-type"><option>Физическое</option><option>Юридическое</option></select>
+        </div>
+        <div class="fgroup"><label>Статус</label>
+          <select id="ef-status"><option>Не отправлен</option><option>Отправлен</option></select>
+        </div>
+      </div>
+      <div class="fgroup"><label>Контактное лицо</label><input type="text" id="ef-guardian"></div>
+      <div class="fgroup"><label>Контактный номер</label><input type="tel" id="ef-phone"></div>
+    </div>
+    <div class="modal-footer-btns">
+      <button class="btn-cancel" id="edit-cancel">Отмена</button>
+      <button class="btn-add" id="edit-save" style="width:auto;padding:10px 24px">Сохранить</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<input type="file" id="csv-input" accept=".csv" style="display:none">
+<script src="app.js"></script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js')
+      .then(() => console.log('SW registered'))
+      .catch(() => {});
+  });
+}
+</script>
+</body>
+</html>
